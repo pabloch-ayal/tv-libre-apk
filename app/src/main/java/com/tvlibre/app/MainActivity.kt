@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
+import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -31,18 +32,37 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import org.videolan.libvlc.LibVLC
-import org.videolan.libvlc.Media
-import org.videolan.libvlc.MediaPlayer
-import org.videolan.libvlc.util.VLCVideoLayout
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.ui.AspectRatioFrameLayout
+import androidx.media3.ui.PlayerView
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
+import org.json.JSONObject
+import org.videolan.libvlc.LibVLC
+import org.videolan.libvlc.Media
+import org.videolan.libvlc.MediaPlayer
+import org.videolan.libvlc.util.VLCVideoLayout
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class MediaEntry(val title: String, val category: String, val type: String, val badge: String, val streamUrl: String, val userAgent: String = "", val referer: String = "")
+data class MediaEntry(
+    val title: String,
+    val category: String,
+    val type: String,
+    val badge: String,
+    val streamUrl: String,
+    val userAgent: String = "",
+    val referer: String = ""
+)
 
 val BgDeepNavy = Color(0xFF0A0E1A)
 val CardDarkBlue = Color(0xFF131B2E)
@@ -76,7 +96,7 @@ fun downloadTextWithAgent(urlStr: String): String {
     repeat(6) {
         val conn = URL(currentUrl).openConnection() as HttpURLConnection
         conn.instanceFollowRedirects = false
-        conn.setRequestProperty("User-Agent", "VLC/3.0.18 LibVLC/3.0.18")
+        conn.setRequestProperty("User-Agent", "VLC/3.0.20 LibVLC/3.0.20")
         conn.setRequestProperty("Accept", "*/*")
         conn.setRequestProperty("Accept-Encoding", "gzip, identity")
         conn.connectTimeout = 15000
@@ -196,6 +216,47 @@ fun getMobileNationalRank(title: String): Int {
     return 999
 }
 
+fun serializeCatalogCache(list: List<MediaEntry>): String {
+    val arr = JSONArray()
+    list.take(600).forEach { e ->
+        val obj = JSONObject()
+        obj.put("t", e.title)
+        obj.put("c", e.category)
+        obj.put("y", e.type)
+        obj.put("b", e.badge)
+        obj.put("u", e.streamUrl)
+        obj.put("ua", e.userAgent)
+        obj.put("rf", e.referer)
+        arr.put(obj)
+    }
+    return arr.toString()
+}
+
+fun deserializeCatalogCache(raw: String): List<MediaEntry> {
+    if (raw.isBlank()) return emptyList()
+    return try {
+        val arr = JSONArray(raw)
+        val out = mutableListOf<MediaEntry>()
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            out.add(
+                MediaEntry(
+                    title = o.getString("t"),
+                    category = o.getString("c"),
+                    type = o.optString("y", "TV"),
+                    badge = o.optString("b", "PERÚ"),
+                    streamUrl = o.getString("u"),
+                    userAgent = o.optString("ua", ""),
+                    referer = o.optString("rf", "")
+                )
+            )
+        }
+        out
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -209,6 +270,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+@OptIn(UnstableApi::class)
 @Composable
 fun TvLibrePlusApp() {
     val context = LocalContext.current
@@ -232,19 +294,10 @@ fun TvLibrePlusApp() {
     var statusMsg by remember { mutableStateOf("Cargando...") }
     var playerStatus by remember { mutableStateOf("Iniciando...") }
 
-    val remoteJsonUrl = "https://raw.githubusercontent.com/pabloch-ayal/tv-libre-apk/main/catalogo.json"
     val peruM3uUrl = "https://iptv-org.github.io/iptv/countries/pe.m3u"
     val plutoEsUrl = "https://i.mjh.nz/PlutoTV/es.m3u8"
     val plexEsUrl = "https://i.mjh.nz/Plex/es.m3u8"
     val latamM3uUrl = "https://iptv-org.github.io/iptv/languages/spa.m3u"
-
-    val defaultVodList = remember {
-        listOf(
-            MediaEntry("Tears of Steel (2012) Ciencia Ficción HD", "Películas • Ciencia Ficción", "VOD", "HD", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"),
-            MediaEntry("Sintel (2010) Fantasía y Aventura HD", "Películas • Animación", "VOD", "HD", "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"),
-            MediaEntry("La Noche de los Muertos Vivientes (1968)", "Películas • Terror", "VOD", "CLÁSICO", "https://archive.org/download/night_of_the_living_dead/night_of_the_living_dead_512kb.mp4")
-        )
-    }
 
     val defaultTvList = remember {
         listOf(
@@ -253,17 +306,21 @@ fun TvLibrePlusApp() {
         )
     }
 
-    var catalog by remember { mutableStateOf(defaultTvList) }
-    var currentMedia by remember { mutableStateOf(defaultTvList.first()) }
+    val cachedInitial = remember {
+        deserializeCatalogCache(prefs.getString("cached_m3u_catalog", "") ?: "").ifEmpty { defaultTvList }
+    }
+
+    var catalog by remember { mutableStateOf(cachedInitial) }
+    var currentMedia by remember { mutableStateOf(cachedInitial.first()) }
+    var useFallbackVlc by remember { mutableStateOf(false) }
 
     suspend fun loadAllFastSources(includeFullLatam: Boolean = false, extraUrls: List<String> = customUrls) {
-        statusMsg = "Actualizando listas M3U en vivo..."
+        statusMsg = "Sincronizando M3U..."
         withContext(Dispatchers.IO) {
             val combined = mutableListOf<MediaEntry>()
             var customCount = 0
             var customErr = ""
 
-            // 1. Listas privadas (+ M3U / Xtream)
             extraUrls.forEachIndexed { idx, u ->
                 try {
                     val raw = downloadTextWithAgent(u)
@@ -275,7 +332,6 @@ fun TvLibrePlusApp() {
                 }
             }
 
-            // 2. Lista oficial completa de Perú (auto-actualizable)
             try {
                 val rawPeru = downloadTextWithAgent(peruM3uUrl)
                 val parsedPeru = parseM3uContent(rawPeru, "Perú", "PERÚ").map { entry ->
@@ -286,7 +342,6 @@ fun TvLibrePlusApp() {
                 combined.addAll(parsedPeru)
             } catch (_: Exception) { }
 
-            // 3. Pluto TV y Plex en Español (auto-actualizables)
             try {
                 val rawPluto = downloadTextWithAgent(plutoEsUrl)
                 combined.addAll(parseM3uContent(rawPluto, "Pluto TV", "PLUTO").map {
@@ -301,7 +356,6 @@ fun TvLibrePlusApp() {
                 })
             } catch (_: Exception) { }
 
-            // 4. Latam opcional (+ Latam)
             if (includeFullLatam) {
                 try {
                     val rawLatam = downloadTextWithAgent(latamM3uUrl)
@@ -315,12 +369,16 @@ fun TvLibrePlusApp() {
                 .distinctBy { it.streamUrl }
                 .sortedWith(compareBy<MediaEntry>({ getMobileNationalRank(it.title) }, { it.title.lowercase() }))
 
+            if (distinctList.size > 2) {
+                prefs.edit().putString("cached_m3u_catalog", serializeCatalogCache(distinctList)).apply()
+            }
+
             withContext(Dispatchers.Main) {
                 catalog = distinctList
                 statusMsg = when {
                     customErr.isNotEmpty() -> "Error en Mi Lista: $customErr (${distinctList.size} canales)"
                     customCount > 0 -> "${distinctList.size} canales en vivo ($customCount de Mi Lista)"
-                    else -> "${distinctList.size} canales M3U actualizados"
+                    else -> "${distinctList.size} canales M3U al día"
                 }
             }
         }
@@ -328,79 +386,62 @@ fun TvLibrePlusApp() {
 
     LaunchedEffect(Unit) { loadAllFastSources(includeFullLatam = false) }
 
-    val libVlc = remember {
-        val options = arrayListOf(
-            "--network-caching=3500",
-            "--live-caching=3500",
-            "--file-caching=3500",
-            "--http-reconnect",
-            "--http-continuous",
-            "--http-forward-cookies",
-            "--ipv4-timeout=5000",
-            "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20"
-        )
-        LibVLC(context, options)
+    // MOTOR 1: AndroidX Media3 ExoPlayer (Principal - Arranque rápido y cero parpadeo)
+    val exoPlayer = remember {
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(15000, 50000, 1200, 2000)
+            .build()
+        ExoPlayer.Builder(context)
+            .setLoadControl(loadControl)
+            .build()
     }
 
-    val playerMutex = remember { Mutex() }
-    var hasVideoOut by remember { mutableStateOf(false) }
-
+    // MOTOR 2: LibVLC (Respaldo automático silencioso para streams .ts / codecs especiales)
+    val libVlc = remember {
+        LibVLC(
+            context,
+            arrayListOf(
+                "--network-caching=3500",
+                "--live-caching=3500",
+                "--http-reconnect",
+                "--http-continuous",
+                "--http-forward-cookies",
+                "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20"
+            )
+        )
+    }
+    val vlcMutex = remember { Mutex() }
     val vlcMediaPlayer = remember {
         MediaPlayer(libVlc).apply {
             setEventListener { event ->
                 when (event.type) {
-                    MediaPlayer.Event.Opening -> {
-                        if (!hasVideoOut) playerStatus = "Conectando transmisión..."
-                    }
-                    MediaPlayer.Event.Buffering -> {
-                        if (!hasVideoOut && event.buffering < 95f) {
-                            playerStatus = "Cargando (${event.buffering.toInt()}%)..."
-                        } else if (event.buffering >= 95f || isPlaying) {
-                            playerStatus = ""
-                        }
-                    }
-                    MediaPlayer.Event.Vout -> {
-                        if (event.voutCount > 0) {
-                            hasVideoOut = true
-                            playerStatus = ""
-                        }
-                    }
-                    MediaPlayer.Event.Playing -> {
-                        hasVideoOut = true
-                        playerStatus = ""
-                    }
-                    MediaPlayer.Event.EncounteredError -> {
-                        if (!isPlaying && !hasVideoOut) {
-                            playerStatus = "Señal no disponible o bloqueada"
-                        }
-                    }
-                    MediaPlayer.Event.EndReached -> {
-                        hasVideoOut = false
-                        playerStatus = "Reconectando señal..."
-                    }
+                    MediaPlayer.Event.Vout -> if (event.voutCount > 0 && useFallbackVlc) playerStatus = ""
+                    MediaPlayer.Event.Playing -> if (useFallbackVlc) playerStatus = ""
+                    MediaPlayer.Event.EncounteredError -> if (useFallbackVlc && !isPlaying) playerStatus = "Señal no disponible o bloqueada"
                 }
             }
         }
     }
 
-    LaunchedEffect(currentMedia) {
-        hasVideoOut = false
-        playerStatus = "Conectando transmisión..."
-        val targetMedia = currentMedia
+    suspend fun startVlcFallback(target: MediaEntry) {
+        withContext(Dispatchers.Main) {
+            useFallbackVlc = true
+            playerStatus = "Modo compatibilidad..."
+        }
         withContext(Dispatchers.IO) {
-            playerMutex.withLock {
+            vlcMutex.withLock {
                 try {
                     vlcMediaPlayer.stop()
-                    val effectiveUa = targetMedia.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
-                    val media = Media(libVlc, Uri.parse(targetMedia.streamUrl)).apply {
-                        setHWDecoderEnabled(true, true)
+                    val effectiveUa = target.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
+                    val media = Media(libVlc, Uri.parse(target.streamUrl)).apply {
+                        setHWDecoderEnabled(true, false)
                         addOption(":network-caching=3500")
                         addOption(":live-caching=3500")
                         addOption(":http-user-agent=$effectiveUa")
                         addOption(":http-reconnect")
                         addOption(":http-continuous")
-                        if (targetMedia.referer.isNotBlank()) {
-                            addOption(":http-referrer=${targetMedia.referer}")
+                        if (target.referer.isNotBlank()) {
+                            addOption(":http-referrer=${target.referer}")
                         }
                     }
                     vlcMediaPlayer.media = media
@@ -408,17 +449,85 @@ fun TvLibrePlusApp() {
                     vlcMediaPlayer.play()
                 } catch (_: Exception) {
                     withContext(Dispatchers.Main) {
-                        playerStatus = "Error al abrir stream"
+                        playerStatus = "Señal no disponible o bloqueada"
                     }
                 }
             }
         }
     }
 
+    DisposableEffect(exoPlayer) {
+        val listener = object : Player.Listener {
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (!useFallbackVlc) {
+                    when (playbackState) {
+                        Player.STATE_BUFFERING -> playerStatus = "Cargando..."
+                        Player.STATE_READY -> playerStatus = ""
+                        Player.STATE_ENDED -> playerStatus = "Reconectando..."
+                        else -> {}
+                    }
+                }
+            }
+
+            override fun onPlayerError(error: PlaybackException) {
+                if (!useFallbackVlc) {
+                    scope.launch { startVlcFallback(currentMedia) }
+                }
+            }
+        }
+        exoPlayer.addListener(listener)
+        onDispose {
+            exoPlayer.removeListener(listener)
+        }
+    }
+
+    LaunchedEffect(currentMedia) {
+        val target = currentMedia
+        useFallbackVlc = false
+        playerStatus = "Conectando..."
+
+        // Detener VLC si estaba activo del canal anterior
+        withContext(Dispatchers.IO) {
+            vlcMutex.withLock {
+                try {
+                    if (vlcMediaPlayer.isPlaying) vlcMediaPlayer.stop()
+                } catch (_: Exception) {}
+            }
+        }
+
+        try {
+            val effectiveUa = target.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
+            val headers = mutableMapOf<String, String>()
+            if (target.referer.isNotBlank()) {
+                headers["Referer"] = target.referer
+            }
+            val httpFactory = DefaultHttpDataSource.Factory()
+                .setUserAgent(effectiveUa)
+                .setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(10000)
+                .setReadTimeoutMs(10000)
+                .setDefaultRequestProperties(headers)
+
+            val mediaSource = DefaultMediaSourceFactory(httpFactory)
+                .createMediaSource(MediaItem.fromUri(target.streamUrl))
+
+            exoPlayer.stop()
+            exoPlayer.setMediaSource(mediaSource)
+            exoPlayer.prepare()
+            exoPlayer.playWhenReady = true
+        } catch (_: Exception) {
+            startVlcFallback(target)
+        }
+    }
+
     DisposableEffect(Unit) {
         onDispose {
+            try {
+                exoPlayer.stop()
+                exoPlayer.release()
+            } catch (_: Exception) {}
             CoroutineScope(Dispatchers.IO).launch {
-                playerMutex.withLock {
+                vlcMutex.withLock {
                     try {
                         vlcMediaPlayer.stop()
                         vlcMediaPlayer.detachViews()
@@ -619,7 +728,7 @@ fun TvLibrePlusApp() {
                     Spacer(Modifier.width(8.dp))
                     Column {
                         Text("TV LIBRE PLUS", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp)
-                        Text("Creado por César Ayal", color = Color(0xFF67E8F9), fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Creado por César IA", color = Color(0xFF67E8F9), fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
                         Text(statusMsg, color = Color.White.copy(alpha = 0.85f), fontSize = 10.sp)
                     }
                 }
@@ -637,15 +746,32 @@ fun TvLibrePlusApp() {
             }
         }
         Box(if (isLandscape) Modifier.fillMaxSize().background(Color.Black) else Modifier.fillMaxWidth().height(225.dp).background(Color.Black)) {
-            AndroidView(
-                factory = { ctx ->
-                    VLCVideoLayout(ctx).also { layout ->
-                        vlcMediaPlayer.attachViews(layout, null, false, false)
-                    }
-                },
-                modifier = Modifier.fillMaxSize()
-            )
-            if (playerStatus.isNotEmpty() && playerStatus != "Reproduciendo") {
+            if (!useFallbackVlc) {
+                AndroidView(
+                    factory = { ctx ->
+                        PlayerView(ctx).apply {
+                            player = exoPlayer
+                            useController = false
+                            resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+                            layoutParams = ViewGroup.LayoutParams(
+                                ViewGroup.LayoutParams.MATCH_PARENT,
+                                ViewGroup.LayoutParams.MATCH_PARENT
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            } else {
+                AndroidView(
+                    factory = { ctx ->
+                        VLCVideoLayout(ctx).also { layout ->
+                            vlcMediaPlayer.attachViews(layout, null, false, false)
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            if (playerStatus.isNotEmpty()) {
                 Surface(color = Color.Black.copy(alpha = 0.8f), shape = RoundedCornerShape(8.dp), modifier = Modifier.align(Alignment.TopStart).padding(10.dp)) {
                     Text(playerStatus, color = AccentCyan, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
                 }
