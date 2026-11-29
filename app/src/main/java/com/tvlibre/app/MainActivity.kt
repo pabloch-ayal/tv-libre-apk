@@ -261,7 +261,12 @@ fun TvLibrePlusApp() {
 
             try {
                 val rawPeru = downloadTextWithAgent(peruM3uUrl)
-                combined.addAll(parseM3uContent(rawPeru, "Perú • Lista Completa", "PERÚ"))
+                val parsedPeru = parseM3uContent(rawPeru, "Perú", "PERÚ").map { entry ->
+                    val rank = getMobileNationalRank(entry.title)
+                    val genre = if (rank < 100) "Nacionales" else if (rank < 150) "Regionales" else classifyGenre(entry.title, entry.category)
+                    entry.copy(category = "$genre • Perú")
+                }
+                combined.addAll(parsedPeru)
             } catch (_: Exception) { }
 
             if (includeFullLatam) {
