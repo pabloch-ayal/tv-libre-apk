@@ -275,6 +275,16 @@ fun TvLibrePlusApp() {
             }
 
             try {
+                val rawPeru = downloadTextWithAgent(peruM3uUrl)
+                val parsedPeru = parseM3uContent(rawPeru, "Perú", "PERÚ").map { entry ->
+                    val rank = getMobileNationalRank(entry.title)
+                    val genre = if (rank < 100) "Nacionales" else if (rank < 150) "Regionales" else classifyGenre(entry.title, entry.category)
+                    entry.copy(category = "$genre • Perú")
+                }
+                combined.addAll(parsedPeru)
+            } catch (_: Exception) { }
+
+            try {
                 val arr = JSONArray(downloadTextWithAgent(remoteJsonUrl))
                 for (i in 0 until arr.length()) {
                     val o = arr.getJSONObject(i)
@@ -289,15 +299,7 @@ fun TvLibrePlusApp() {
                 }
             } catch (_: Exception) { }
 
-            try {
-                val rawPeru = downloadTextWithAgent(peruM3uUrl)
-                val parsedPeru = parseM3uContent(rawPeru, "Perú", "PERÚ").map { entry ->
-                    val rank = getMobileNationalRank(entry.title)
-                    val genre = if (rank < 100) "Nacionales" else if (rank < 150) "Regionales" else classifyGenre(entry.title, entry.category)
-                    entry.copy(category = "$genre • Perú")
-                }
-                combined.addAll(parsedPeru)
-            } catch (_: Exception) { }
+
 
             if (includeFullLatam) {
                 try {
@@ -329,6 +331,8 @@ fun TvLibrePlusApp() {
             "--file-caching=3500",
             "--http-reconnect",
             "--http-continuous",
+            "--http-forward-cookies",
+            "--ipv4-timeout=5000",
             "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20"
         )
         LibVLC(context, options)
@@ -385,7 +389,7 @@ fun TvLibrePlusApp() {
                     vlcMediaPlayer.stop()
                     val effectiveUa = targetMedia.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
                     val media = Media(libVlc, Uri.parse(targetMedia.streamUrl)).apply {
-                        setHWDecoderEnabled(true, false)
+                        setHWDecoderEnabled(true, true)
                         addOption(":network-caching=3500")
                         addOption(":live-caching=3500")
                         addOption(":http-user-agent=$effectiveUa")
