@@ -36,11 +36,13 @@ import org.videolan.libvlc.Media
 import org.videolan.libvlc.MediaPlayer
 import org.videolan.libvlc.util.VLCVideoLayout
 import kotlinx.coroutines.*
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import java.net.HttpURLConnection
 import java.net.URL
 
-data class MediaEntry(val title: String, val category: String, val type: String, val badge: String, val streamUrl: String)
+data class MediaEntry(val title: String, val category: String, val type: String, val badge: String, val streamUrl: String, val userAgent: String = "", val referer: String = "")
 
 val BgDeepNavy = Color(0xFF0A0E1A)
 val CardDarkBlue = Color(0xFF131B2E)
@@ -101,6 +103,8 @@ fun parseM3uContent(raw: String, originTag: String, badgeTag: String): List<Medi
     val lines = raw.lines()
     var currentTitle = ""
     var currentGroup = ""
+    var currentUa = ""
+    var currentRef = ""
     var autoIndex = 1
     for (line in lines) {
         val trimmed = line.trim().removePrefix("\uFEFF")
@@ -108,24 +112,50 @@ fun parseM3uContent(raw: String, originTag: String, badgeTag: String): List<Medi
         if (trimmed.startsWith("#EXTINF:", ignoreCase = true)) {
             val groupMatch = Regex("""group-title="([^"]*)"""", RegexOption.IGNORE_CASE).find(trimmed)
             currentGroup = groupMatch?.groupValues?.getOrNull(1)?.trim() ?: ""
+            val uaMatch = Regex("""(?:http-)?user-agent="([^"]*)"""", RegexOption.IGNORE_CASE).find(trimmed)
+            if (uaMatch != null) currentUa = uaMatch.groupValues[1].trim()
+            val refMatch = Regex("""(?:http-)?refer(?:r)?er="([^"]*)"""", RegexOption.IGNORE_CASE).find(trimmed)
+            if (refMatch != null) currentRef = refMatch.groupValues[1].trim()
             val afterComma = if ("," in trimmed) trimmed.substringAfterLast(",").trim() else ""
             val tvgName = Regex("""tvg-name="([^"]*)"""", RegexOption.IGNORE_CASE).find(trimmed)?.groupValues?.getOrNull(1)?.trim() ?: ""
             currentTitle = afterComma.ifEmpty { tvgName }
         } else if (trimmed.startsWith("#EXTGRP:", ignoreCase = true)) {
             currentGroup = trimmed.substringAfter(":").trim()
+        } else if (trimmed.startsWith("#EXTVLCOPT:", ignoreCase = true)) {
+            val opt = trimmed.substringAfter(":").trim()
+            when {
+                opt.startsWith("http-user-agent=", ignoreCase = true) ->
+                    currentUa = opt.substringAfter("=").trim()
+                opt.startsWith("http-referrer=", ignoreCase = true) ->
+                    currentRef = opt.substringAfter("=").trim()
+                opt.startsWith("http-referer=", ignoreCase = true) ->
+                    currentRef = opt.substringAfter("=").trim()
+            }
         } else if (trimmed.startsWith("http://", ignoreCase = true) || trimmed.startsWith("https://", ignoreCase = true)) {
+            var cleanUrl = trimmed
+            if ("|" in trimmed) {
+                cleanUrl = trimmed.substringBefore("|").trim()
+                val pipeParams = trimmed.substringAfter("|").split("&")
+                for (p in pipeParams) {
+                    val k = p.substringBefore("=").trim().lowercase()
+                    val v = p.substringAfter("=", "").trim()
+                    if (k == "user-agent" && v.isNotEmpty()) currentUa = v
+                    if ((k == "referer" || k == "referrer") && v.isNotEmpty()) currentRef = v
+                }
+            }
             val titleToUse = currentTitle.ifEmpty { "Canal $autoIndex ($originTag)" }
             autoIndex++
             val groupLabel = if (currentGroup.isNotEmpty()) "$currentGroup • $originTag" else "${classifyGenre(titleToUse, "")} • $originTag"
-            val isVod = listOf(".mp4", ".mkv", ".avi", "/movie/", "/series/").any { trimmed.contains(it, true) }
-            result.add(MediaEntry(titleToUse, groupLabel, if (isVod) "VOD" else "TV", badgeTag, trimmed))
+            val isVod = listOf(".mp4", ".mkv", ".avi", "/movie/", "/series/").any { cleanUrl.contains(it, true) }
+            result.add(MediaEntry(titleToUse, groupLabel, if (isVod) "VOD" else "TV", badgeTag, cleanUrl, currentUa, currentRef))
             currentTitle = ""
             currentGroup = ""
+            currentUa = ""
+            currentRef = ""
         }
     }
     return result
 }
-
 
 private val MOBILE_NATIONAL_PRIORITY = listOf(
     listOf("america television", "america tv", "america hd", "america peru"),
@@ -294,20 +324,17 @@ fun TvLibrePlusApp() {
 
     val libVlc = remember {
         val options = arrayListOf(
-            "--network-caching=8000",
-            "--live-caching=8000",
-            "--file-caching=8000",
-            "--sout-mux-caching=4000",
-            "--clock-jitter=500",
-            "--clock-synchro=1",
+            "--network-caching=3500",
+            "--live-caching=3500",
+            "--file-caching=3500",
             "--http-reconnect",
             "--http-continuous",
-            "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20",
-            "--codec=mediacodec_ndk,all"
+            "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20"
         )
         LibVLC(context, options)
     }
 
+    val playerMutex = remember { Mutex() }
     var hasVideoOut by remember { mutableStateOf(false) }
 
     val vlcMediaPlayer = remember {
@@ -351,24 +378,30 @@ fun TvLibrePlusApp() {
     LaunchedEffect(currentMedia) {
         hasVideoOut = false
         playerStatus = "Conectando transmisión..."
-        val targetUrl = currentMedia.streamUrl
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            try {
-                vlcMediaPlayer.stop()
-                val media = Media(libVlc, Uri.parse(targetUrl)).apply {
-                    setHWDecoderEnabled(true, false)
-                    addOption(":network-caching=8000")
-                    addOption(":live-caching=8000")
-                    addOption(":http-user-agent=VLC/3.0.20 LibVLC/3.0.20")
-                    addOption(":http-reconnect")
-                    addOption(":http-continuous")
-                }
-                vlcMediaPlayer.media = media
-                media.release()
-                vlcMediaPlayer.play()
-            } catch (_: Exception) {
-                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    playerStatus = "Error al abrir stream"
+        val targetMedia = currentMedia
+        withContext(Dispatchers.IO) {
+            playerMutex.withLock {
+                try {
+                    vlcMediaPlayer.stop()
+                    val effectiveUa = targetMedia.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
+                    val media = Media(libVlc, Uri.parse(targetMedia.streamUrl)).apply {
+                        setHWDecoderEnabled(true, false)
+                        addOption(":network-caching=3500")
+                        addOption(":live-caching=3500")
+                        addOption(":http-user-agent=$effectiveUa")
+                        addOption(":http-reconnect")
+                        addOption(":http-continuous")
+                        if (targetMedia.referer.isNotBlank()) {
+                            addOption(":http-referrer=${targetMedia.referer}")
+                        }
+                    }
+                    vlcMediaPlayer.media = media
+                    media.release()
+                    vlcMediaPlayer.play()
+                } catch (_: Exception) {
+                    withContext(Dispatchers.Main) {
+                        playerStatus = "Error al abrir stream"
+                    }
                 }
             }
         }
@@ -376,13 +409,15 @@ fun TvLibrePlusApp() {
 
     DisposableEffect(Unit) {
         onDispose {
-            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
-                try {
-                    vlcMediaPlayer.stop()
-                    vlcMediaPlayer.detachViews()
-                    vlcMediaPlayer.release()
-                    libVlc.release()
-                } catch (_: Exception) {}
+            CoroutineScope(Dispatchers.IO).launch {
+                playerMutex.withLock {
+                    try {
+                        vlcMediaPlayer.stop()
+                        vlcMediaPlayer.detachViews()
+                        vlcMediaPlayer.release()
+                        libVlc.release()
+                    } catch (_: Exception) {}
+                }
             }
         }
     }
@@ -597,11 +632,6 @@ fun TvLibrePlusApp() {
             AndroidView(
                 factory = { ctx ->
                     VLCVideoLayout(ctx).also { layout ->
-                        vlcMediaPlayer.attachViews(layout, null, false, false)
-                    }
-                },
-                update = { layout ->
-                    if (!vlcMediaPlayer.vlcVout.areViewsAttached()) {
                         vlcMediaPlayer.attachViews(layout, null, false, false)
                     }
                 },
