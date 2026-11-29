@@ -31,16 +31,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.media3.common.MediaItem
-import androidx.media3.common.MimeTypes
-import androidx.media3.common.PlaybackException
-import androidx.media3.common.Player
-import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.exoplayer.DefaultRenderersFactory
-import androidx.media3.exoplayer.ExoPlayer
-import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import androidx.media3.ui.PlayerView
+import android.net.Uri
+import org.videolan.libvlc.LibVLC
+import org.videolan.libvlc.Media
+import org.videolan.libvlc.MediaPlayer
+import org.videolan.libvlc.util.VLCVideoLayout
 import kotlinx.coroutines.*
 import org.json.JSONArray
 import java.net.HttpURLConnection
@@ -185,7 +180,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@OptIn(UnstableApi::class)
 @Composable
 fun TvLibrePlusApp() {
     val context = LocalContext.current
@@ -289,68 +283,62 @@ fun TvLibrePlusApp() {
 
     LaunchedEffect(Unit) { loadAllFastSources(includeFullLatam = false) }
 
-    val exoPlayer = remember {
-        val dataSourceFactory = DefaultHttpDataSource.Factory()
-            .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(15000)
-            .setReadTimeoutMs(15000)
-            .setKeepPostFor302Redirects(true)
-            .setUserAgent("VLC/3.0.20 LibVLC/3.0.20")
+    val libVlc = remember {
+        val options = arrayListOf(
+            "--network-caching=6000",
+            "--live-caching=6000",
+            "--clock-jitter=0",
+            "--clock-synchro=0",
+            "--http-reconnect",
+            "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20",
+            "--avcodec-fast"
+        )
+        LibVLC(context, options)
+    }
 
-        val renderersFactory = DefaultRenderersFactory(context)
-            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
-            .setEnableDecoderFallback(true)
-
-        val loadControl = androidx.media3.exoplayer.DefaultLoadControl.Builder()
-            .setBufferDurationsMs(15000, 50000, 2500, 5000)
-            .setPrioritizeTimeOverSizeThresholds(true)
-            .build()
-        val extractorsFactory = androidx.media3.extractor.DefaultExtractorsFactory()
-            .setTsExtractorFlags(
-                androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES or
-                androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS
-            )
-            .setConstantBitrateSeekingEnabled(true)
-        ExoPlayer.Builder(context, renderersFactory)
-            .setLoadControl(loadControl)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory, extractorsFactory))
-            .build()
-            .apply {
-                trackSelectionParameters = trackSelectionParameters
-                    .buildUpon()
-                    .setMaxVideoSize(1920, 1080)
-                    .build()
-                playWhenReady = true
-                addListener(object : Player.Listener {
-                    override fun onPlaybackStateChanged(state: Int) {
-                        playerStatus = when (state) {
-                            Player.STATE_BUFFERING -> "Conectando transmisión..."
-                            Player.STATE_READY -> "Reproduciendo"
-                            Player.STATE_ENDED -> "Finalizado"
-                            else -> ""
-                        }
+    val vlcMediaPlayer = remember {
+        MediaPlayer(libVlc).apply {
+            setEventListener { event ->
+                when (event.type) {
+                    MediaPlayer.Event.Opening, MediaPlayer.Event.Buffering -> {
+                        if (event.buffering < 100f) playerStatus = "Conectando transmisión..."
                     }
-                    override fun onPlayerError(error: PlaybackException) {
-                        playerStatus = "Fallo: ${error.errorCodeName}"
-                    }
-                })
+                    MediaPlayer.Event.Playing -> playerStatus = "Reproduciendo"
+                    MediaPlayer.Event.EncounteredError -> playerStatus = "Señal no disponible o bloqueada"
+                    MediaPlayer.Event.EndReached -> playerStatus = "Finalizado"
+                }
             }
+        }
     }
 
     LaunchedEffect(currentMedia) {
         playerStatus = "Conectando transmisión..."
-        val builder = MediaItem.Builder().setUri(currentMedia.streamUrl)
-        if (currentMedia.streamUrl.contains("m3u8", true)) {
-            builder.setMimeType(MimeTypes.APPLICATION_M3U8)
+        try {
+            vlcMediaPlayer.stop()
+            val media = Media(libVlc, Uri.parse(currentMedia.streamUrl)).apply {
+                setHWDecoderEnabled(true, false)
+                addOption(":network-caching=6000")
+                addOption(":http-user-agent=VLC/3.0.20 LibVLC/3.0.20")
+                addOption(":http-reconnect")
+            }
+            vlcMediaPlayer.media = media
+            media.release()
+            vlcMediaPlayer.play()
+        } catch (e: Exception) {
+            playerStatus = "Error al abrir stream"
         }
-        exoPlayer.stop()
-        exoPlayer.clearMediaItems()
-        exoPlayer.setMediaItem(builder.build())
-        exoPlayer.prepare()
-        exoPlayer.playWhenReady = true
     }
 
-    DisposableEffect(Unit) { onDispose { exoPlayer.release() } }
+    DisposableEffect(Unit) {
+        onDispose {
+            try {
+                vlcMediaPlayer.stop()
+                vlcMediaPlayer.detachViews()
+                vlcMediaPlayer.release()
+                libVlc.release()
+            } catch (_: Exception) {}
+        }
+    }
 
     if (showM3uDialog) {
         AlertDialog(
@@ -559,7 +547,19 @@ fun TvLibrePlusApp() {
             }
         }
         Box(if (isLandscape) Modifier.fillMaxSize().background(Color.Black) else Modifier.fillMaxWidth().height(225.dp).background(Color.Black)) {
-            AndroidView(factory = { ctx -> PlayerView(ctx).apply { player = exoPlayer; useController = true } }, modifier = Modifier.fillMaxSize())
+            AndroidView(
+                factory = { ctx ->
+                    VLCVideoLayout(ctx).also { layout ->
+                        vlcMediaPlayer.attachViews(layout, null, false, false)
+                    }
+                },
+                update = { layout ->
+                    if (!vlcMediaPlayer.vlcVout.areViewsAttached()) {
+                        vlcMediaPlayer.attachViews(layout, null, false, false)
+                    }
+                },
+                modifier = Modifier.fillMaxSize()
+            )
             if (playerStatus.isNotEmpty() && playerStatus != "Reproduciendo") {
                 Surface(color = Color.Black.copy(alpha = 0.8f), shape = RoundedCornerShape(8.dp), modifier = Modifier.align(Alignment.TopStart).padding(10.dp)) {
                     Text(playerStatus, color = AccentCyan, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
