@@ -294,58 +294,96 @@ fun TvLibrePlusApp() {
 
     val libVlc = remember {
         val options = arrayListOf(
-            "--network-caching=6000",
-            "--live-caching=6000",
-            "--clock-jitter=0",
-            "--clock-synchro=0",
+            "--network-caching=8000",
+            "--live-caching=8000",
+            "--file-caching=8000",
+            "--sout-mux-caching=4000",
+            "--clock-jitter=500",
+            "--clock-synchro=1",
             "--http-reconnect",
+            "--http-continuous",
             "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20",
-            "--avcodec-fast"
+            "--codec=mediacodec_ndk,all"
         )
         LibVLC(context, options)
     }
+
+    var hasVideoOut by remember { mutableStateOf(false) }
 
     val vlcMediaPlayer = remember {
         MediaPlayer(libVlc).apply {
             setEventListener { event ->
                 when (event.type) {
-                    MediaPlayer.Event.Opening, MediaPlayer.Event.Buffering -> {
-                        if (event.buffering < 100f) playerStatus = "Conectando transmisión..."
+                    MediaPlayer.Event.Opening -> {
+                        if (!hasVideoOut) playerStatus = "Conectando transmisión..."
                     }
-                    MediaPlayer.Event.Playing -> playerStatus = "Reproduciendo"
-                    MediaPlayer.Event.EncounteredError -> playerStatus = "Señal no disponible o bloqueada"
-                    MediaPlayer.Event.EndReached -> playerStatus = "Finalizado"
+                    MediaPlayer.Event.Buffering -> {
+                        if (!hasVideoOut && event.buffering < 95f) {
+                            playerStatus = "Cargando (${event.buffering.toInt()}%)..."
+                        } else if (event.buffering >= 95f || isPlaying) {
+                            playerStatus = ""
+                        }
+                    }
+                    MediaPlayer.Event.Vout -> {
+                        if (event.voutCount > 0) {
+                            hasVideoOut = true
+                            playerStatus = ""
+                        }
+                    }
+                    MediaPlayer.Event.Playing -> {
+                        hasVideoOut = true
+                        playerStatus = ""
+                    }
+                    MediaPlayer.Event.EncounteredError -> {
+                        if (!isPlaying && !hasVideoOut) {
+                            playerStatus = "Señal no disponible o bloqueada"
+                        }
+                    }
+                    MediaPlayer.Event.EndReached -> {
+                        hasVideoOut = false
+                        playerStatus = "Reconectando señal..."
+                    }
                 }
             }
         }
     }
 
     LaunchedEffect(currentMedia) {
+        hasVideoOut = false
         playerStatus = "Conectando transmisión..."
-        try {
-            vlcMediaPlayer.stop()
-            val media = Media(libVlc, Uri.parse(currentMedia.streamUrl)).apply {
-                setHWDecoderEnabled(true, false)
-                addOption(":network-caching=6000")
-                addOption(":http-user-agent=VLC/3.0.20 LibVLC/3.0.20")
-                addOption(":http-reconnect")
+        val targetUrl = currentMedia.streamUrl
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                vlcMediaPlayer.stop()
+                val media = Media(libVlc, Uri.parse(targetUrl)).apply {
+                    setHWDecoderEnabled(true, false)
+                    addOption(":network-caching=8000")
+                    addOption(":live-caching=8000")
+                    addOption(":http-user-agent=VLC/3.0.20 LibVLC/3.0.20")
+                    addOption(":http-reconnect")
+                    addOption(":http-continuous")
+                }
+                vlcMediaPlayer.media = media
+                media.release()
+                vlcMediaPlayer.play()
+            } catch (_: Exception) {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                    playerStatus = "Error al abrir stream"
+                }
             }
-            vlcMediaPlayer.media = media
-            media.release()
-            vlcMediaPlayer.play()
-        } catch (e: Exception) {
-            playerStatus = "Error al abrir stream"
         }
     }
 
     DisposableEffect(Unit) {
         onDispose {
-            try {
-                vlcMediaPlayer.stop()
-                vlcMediaPlayer.detachViews()
-                vlcMediaPlayer.release()
-                libVlc.release()
-            } catch (_: Exception) {}
+            kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+                try {
+                    vlcMediaPlayer.stop()
+                    vlcMediaPlayer.detachViews()
+                    vlcMediaPlayer.release()
+                    libVlc.release()
+                } catch (_: Exception) {}
+            }
         }
     }
 
