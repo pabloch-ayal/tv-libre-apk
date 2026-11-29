@@ -259,6 +259,11 @@ fun TvLibrePlusApp() {
                 }
             } catch (_: Exception) { }
 
+            try {
+                val rawPeru = downloadTextWithAgent(peruM3uUrl)
+                combined.addAll(parseM3uContent(rawPeru, "Perú • Lista Completa", "PERÚ"))
+            } catch (_: Exception) { }
+
             if (includeFullLatam) {
                 try {
                     val raw = downloadTextWithAgent(latamM3uUrl)

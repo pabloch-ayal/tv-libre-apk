@@ -10,7 +10,7 @@ SOURCES = [
 ]
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "User-Agent": "VLC/3.0.20 LibVLC/3.0.20",
     "Referer": "https://www.google.com/"
 }
 
@@ -19,7 +19,7 @@ def verify_url_deep(url, depth=0):
         return False
     try:
         req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=6) as r:
+        with urllib.request.urlopen(req, timeout=10) as r:
             if r.status != 200:
                 return False
             data = r.read(4096)
