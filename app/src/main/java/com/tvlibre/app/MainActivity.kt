@@ -257,12 +257,13 @@ fun TvLibrePlusApp() {
     var currentMedia by remember { mutableStateOf(defaultTvList.first()) }
 
     suspend fun loadAllFastSources(includeFullLatam: Boolean = false, extraUrls: List<String> = customUrls) {
-        statusMsg = "Sincronizando listas..."
+        statusMsg = "Actualizando listas M3U en vivo..."
         withContext(Dispatchers.IO) {
             val combined = mutableListOf<MediaEntry>()
             var customCount = 0
             var customErr = ""
 
+            // 1. Listas privadas (+ M3U / Xtream)
             extraUrls.forEachIndexed { idx, u ->
                 try {
                     val raw = downloadTextWithAgent(u)
@@ -274,6 +275,7 @@ fun TvLibrePlusApp() {
                 }
             }
 
+            // 2. Lista oficial completa de Perú (auto-actualizable)
             try {
                 val rawPeru = downloadTextWithAgent(peruM3uUrl)
                 val parsedPeru = parseM3uContent(rawPeru, "Perú", "PERÚ").map { entry ->
@@ -284,39 +286,41 @@ fun TvLibrePlusApp() {
                 combined.addAll(parsedPeru)
             } catch (_: Exception) { }
 
+            // 3. Pluto TV y Plex en Español (auto-actualizables)
             try {
-                val arr = JSONArray(downloadTextWithAgent(remoteJsonUrl))
-                for (i in 0 until arr.length()) {
-                    val o = arr.getJSONObject(i)
-                    val title = o.getString("title")
-                    val rawCat = o.optString("category", "General")
-                    val type = o.optString("type", "TV")
-                    if (type != "VOD") {
-                        val rank = getMobileNationalRank(title)
-                        val genre = if (rank < 100) "Nacionales" else if (rank < 150) "Regionales" else classifyGenre(title, rawCat)
-                        combined.add(MediaEntry(title, "$genre • $rawCat", "TV", if (rank < 200) "PERÚ" else o.optString("badge", "VIVO"), o.getString("streamUrl")))
-                    }
-                }
+                val rawPluto = downloadTextWithAgent(plutoEsUrl)
+                combined.addAll(parseM3uContent(rawPluto, "Pluto TV", "PLUTO").map {
+                    it.copy(category = "${classifyGenre(it.title, it.category)} • Pluto TV")
+                })
             } catch (_: Exception) { }
 
+            try {
+                val rawPlex = downloadTextWithAgent(plexEsUrl)
+                combined.addAll(parseM3uContent(rawPlex, "Plex TV", "PLEX").map {
+                    it.copy(category = "${classifyGenre(it.title, it.category)} • Plex TV")
+                })
+            } catch (_: Exception) { }
 
-
+            // 4. Latam opcional (+ Latam)
             if (includeFullLatam) {
                 try {
-                    val raw = downloadTextWithAgent(latamM3uUrl)
-                    combined.addAll(parseM3uContent(raw, "Latinoamérica", "LATAM").take(150))
+                    val rawLatam = downloadTextWithAgent(latamM3uUrl)
+                    combined.addAll(parseM3uContent(rawLatam, "Latinoamérica", "LATAM").take(200))
                 } catch (_: Exception) { }
             }
 
             combined.addAll(defaultTvList)
 
-            val distinctList = combined.distinctBy { it.streamUrl }.sortedWith(compareBy<MediaEntry>({ getMobileNationalRank(it.title) }, { it.title.lowercase() }))
+            val distinctList = combined
+                .distinctBy { it.streamUrl }
+                .sortedWith(compareBy<MediaEntry>({ getMobileNationalRank(it.title) }, { it.title.lowercase() }))
+
             withContext(Dispatchers.Main) {
                 catalog = distinctList
                 statusMsg = when {
-                    customCount > 0 -> "${distinctList.size} canales ($customCount en Mi Lista)"
-                    customErr.isNotEmpty() -> "Error M3U: $customErr"
-                    else -> "${distinctList.size} canales verificados"
+                    customErr.isNotEmpty() -> "Error en Mi Lista: $customErr (${distinctList.size} canales)"
+                    customCount > 0 -> "${distinctList.size} canales en vivo ($customCount de Mi Lista)"
+                    else -> "${distinctList.size} canales M3U actualizados"
                 }
             }
         }
