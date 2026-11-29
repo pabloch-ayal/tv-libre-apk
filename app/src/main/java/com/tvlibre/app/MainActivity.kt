@@ -32,13 +32,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
@@ -313,6 +316,7 @@ fun TvLibrePlusApp() {
     var catalog by remember { mutableStateOf(cachedInitial) }
     var currentMedia by remember { mutableStateOf(cachedInitial.first()) }
     var useFallbackVlc by remember { mutableStateOf(false) }
+    var exoHasRenderedFrame by remember { mutableStateOf(false) }
 
     suspend fun loadAllFastSources(includeFullLatam: Boolean = false, extraUrls: List<String> = customUrls) {
         statusMsg = "Sincronizando M3U..."
@@ -386,26 +390,27 @@ fun TvLibrePlusApp() {
 
     LaunchedEffect(Unit) { loadAllFastSources(includeFullLatam = false) }
 
-    // MOTOR 1: AndroidX Media3 ExoPlayer (Principal - Arranque rápido y cero parpadeo)
+    // MOTOR 1: AndroidX Media3 ExoPlayer (Principal)
     val exoPlayer = remember {
         val loadControl = DefaultLoadControl.Builder()
-            .setBufferDurationsMs(15000, 50000, 1200, 2000)
+            .setBufferDurationsMs(20000, 60000, 2500, 4000)
             .build()
         ExoPlayer.Builder(context)
             .setLoadControl(loadControl)
             .build()
     }
 
-    // MOTOR 2: LibVLC (Respaldo automático silencioso para streams .ts / codecs especiales)
+    // MOTOR 2: LibVLC con salida de audio OpenSLES para Dolby AC-3 / E-AC-3 / MPEG-2
     val libVlc = remember {
         LibVLC(
             context,
             arrayListOf(
-                "--network-caching=3500",
-                "--live-caching=3500",
+                "--network-caching=3000",
+                "--live-caching=3000",
                 "--http-reconnect",
                 "--http-continuous",
                 "--http-forward-cookies",
+                "--aout=opensles",
                 "--http-user-agent=VLC/3.0.20 LibVLC/3.0.20"
             )
         )
@@ -424,9 +429,11 @@ fun TvLibrePlusApp() {
     }
 
     suspend fun startVlcFallback(target: MediaEntry) {
+        if (useFallbackVlc) return
         withContext(Dispatchers.Main) {
+            try { exoPlayer.stop() } catch (_: Exception) {}
             useFallbackVlc = true
-            playerStatus = "Modo compatibilidad..."
+            playerStatus = "Audio/Video compatible..."
         }
         withContext(Dispatchers.IO) {
             vlcMutex.withLock {
@@ -435,8 +442,8 @@ fun TvLibrePlusApp() {
                     val effectiveUa = target.userAgent.ifBlank { "VLC/3.0.20 LibVLC/3.0.20" }
                     val media = Media(libVlc, Uri.parse(target.streamUrl)).apply {
                         setHWDecoderEnabled(true, false)
-                        addOption(":network-caching=3500")
-                        addOption(":live-caching=3500")
+                        addOption(":network-caching=3000")
+                        addOption(":live-caching=3000")
                         addOption(":http-user-agent=$effectiveUa")
                         addOption(":http-reconnect")
                         addOption(":http-continuous")
@@ -446,6 +453,7 @@ fun TvLibrePlusApp() {
                     }
                     vlcMediaPlayer.media = media
                     media.release()
+                    vlcMediaPlayer.volume = 100
                     vlcMediaPlayer.play()
                 } catch (_: Exception) {
                     withContext(Dispatchers.Main) {
@@ -458,10 +466,37 @@ fun TvLibrePlusApp() {
 
     DisposableEffect(exoPlayer) {
         val listener = object : Player.Listener {
+            override fun onRenderedFirstFrame() {
+                if (!useFallbackVlc) {
+                    exoHasRenderedFrame = true
+                    playerStatus = ""
+                }
+            }
+
+            override fun onTracksChanged(tracks: Tracks) {
+                if (useFallbackVlc) return
+                var hasAnyAudioTrack = false
+                var hasSupportedAudioTrack = false
+                for (group in tracks.groups) {
+                    if (group.type == C.TRACK_TYPE_AUDIO) {
+                        hasAnyAudioTrack = true
+                        for (i in 0 until group.length) {
+                            if (group.isTrackSupported(i)) {
+                                hasSupportedAudioTrack = true
+                                break
+                            }
+                        }
+                    }
+                }
+                if (hasAnyAudioTrack && !hasSupportedAudioTrack) {
+                    scope.launch { startVlcFallback(currentMedia) }
+                }
+            }
+
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (!useFallbackVlc) {
                     when (playbackState) {
-                        Player.STATE_BUFFERING -> playerStatus = "Cargando..."
+                        Player.STATE_BUFFERING -> if (!exoHasRenderedFrame) playerStatus = "Cargando..."
                         Player.STATE_READY -> playerStatus = ""
                         Player.STATE_ENDED -> playerStatus = "Reconectando..."
                         else -> {}
@@ -484,9 +519,9 @@ fun TvLibrePlusApp() {
     LaunchedEffect(currentMedia) {
         val target = currentMedia
         useFallbackVlc = false
+        exoHasRenderedFrame = false
         playerStatus = "Conectando..."
 
-        // Detener VLC si estaba activo del canal anterior
         withContext(Dispatchers.IO) {
             vlcMutex.withLock {
                 try {
@@ -504,17 +539,35 @@ fun TvLibrePlusApp() {
             val httpFactory = DefaultHttpDataSource.Factory()
                 .setUserAgent(effectiveUa)
                 .setAllowCrossProtocolRedirects(true)
-                .setConnectTimeoutMs(10000)
-                .setReadTimeoutMs(10000)
+                .setConnectTimeoutMs(8000)
+                .setReadTimeoutMs(8000)
                 .setDefaultRequestProperties(headers)
 
-            val mediaSource = DefaultMediaSourceFactory(httpFactory)
-                .createMediaSource(MediaItem.fromUri(target.streamUrl))
+            val mediaItem = MediaItem.fromUri(target.streamUrl)
+            val isDirectProgressive = listOf(".mp4", ".mkv", ".avi", ".mp3", ".aac").any {
+                target.streamUrl.contains(it, ignoreCase = true)
+            }
+            val mediaSource = if (isDirectProgressive) {
+                DefaultMediaSourceFactory(httpFactory).createMediaSource(mediaItem)
+            } else {
+                HlsMediaSource.Factory(httpFactory)
+                    .setAllowChunklessPreparation(false)
+                    .createMediaSource(mediaItem)
+            }
 
             exoPlayer.stop()
             exoPlayer.setMediaSource(mediaSource)
             exoPlayer.prepare()
+            exoPlayer.volume = 1.0f
             exoPlayer.playWhenReady = true
+
+            // Watchdog de 4.5s: si no dibuja cuadro o si hay imagen sin pista de audio decodificable, pasa a LibVLC
+            delay(4500)
+            if (currentMedia == target && !useFallbackVlc) {
+                if (!exoHasRenderedFrame || exoPlayer.audioFormat == null) {
+                    startVlcFallback(target)
+                }
+            }
         } catch (_: Exception) {
             startVlcFallback(target)
         }
@@ -752,6 +805,8 @@ fun TvLibrePlusApp() {
                         PlayerView(ctx).apply {
                             player = exoPlayer
                             useController = false
+                            setShutterBackgroundColor(android.graphics.Color.TRANSPARENT)
+                            setKeepContentOnPlayerReset(true)
                             resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
                             layoutParams = ViewGroup.LayoutParams(
                                 ViewGroup.LayoutParams.MATCH_PARENT,
