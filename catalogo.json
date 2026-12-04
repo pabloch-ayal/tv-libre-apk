@@ -98,13 +98,6 @@
     "streamUrl": "https://tv.huachotv.com/stream.m3u8"
   },
   {
-    "title": "Impacto Television (360p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "https://cloudvideo.servers10.com:8081/impactotv/index.m3u8"
-  },
-  {
     "title": "Latina Clasicos (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -320,13 +313,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://187.102.210.46/USMP/index.m3u8"
-  },
-  {
-    "title": "La Fabulosa TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://eu1.servers10.com:8081/8004/index.m3u8"
   },
   {
     "title": "Monterrico TV",
@@ -553,25 +539,11 @@
     "streamUrl": "http://138.121.15.230:9002/USA/index.m3u8"
   },
   {
-    "title": "Sullana TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://mundial.cpustream.com:8081/sullanatv/video.m3u8"
-  },
-  {
     "title": "Cadena TV (720p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://tv.bitstreaming.net:3789/live/cdntvlive.m3u8"
-  },
-  {
-    "title": "Canal 21 Huancayo (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://play.agenciastreaming.com:8081/tvwanka/tracks-v1/index.fmp4.m3u8"
   },
   {
     "title": "Discovery Channel Latin America (1080p)",
@@ -789,5 +761,96 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/wayratv/playlist.m3u8"
+  },
+  {
+    "title": "Cartoon Network Latin America South Pacific (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://cdnbarinas.tvzamora.com/cartoon_network/index.m3u8"
+  },
+  {
+    "title": "Kora TV",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://s3.tvdatta.com:3700/live/jjrtvlive.m3u8"
+  },
+  {
+    "title": "La Tremenda TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8"
+  },
+  {
+    "title": "Millenium 109 FM",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/nqvnhujhrx/nqvnhujhrx.m3u8"
+  },
+  {
+    "title": "Nick Jr. Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8"
+  },
+  {
+    "title": "SanjuaneraTV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/sanjuanera/index.m3u8"
+  },
+  {
+    "title": "Solar Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/solartvSRT/playlist.m3u8"
+  },
+  {
+    "title": "TNT Latin America Pacific (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://cdnbarinas.tvzamora.com/tnthd/index.m3u8"
+  },
+  {
+    "title": "Trivu (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://190.93.224.42/TRIVU-TV/index.m3u8"
+  },
+  {
+    "title": "TV MAR (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
+  },
+  {
+    "title": "TVenLinea (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://srt.tvdatta.com/tvenlinea/index.m3u8"
+  },
+  {
+    "title": "VNP",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/visionnoticias/visionnoticias.m3u8"
+  },
+  {
+    "title": "Warner Channel (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://cdnbarinas.tvzamora.com/warner/index.m3u8"
   }
 ]
