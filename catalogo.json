@@ -28,13 +28,6 @@
     "streamUrl": "http://190.93.224.42/ATV/index.m3u8"
   },
   {
-    "title": "ATV Sur (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "http://190.93.224.42/ATV-SUR/index.m3u8"
-  },
-  {
     "title": "Autentica Television (720p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -203,13 +196,6 @@
     "streamUrl": "https://streamtv.onliv3.online:1936/karibtv/karibtv/playlist.m3u8"
   },
   {
-    "title": "Ucayalina de Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/utv/playlist.m3u8"
-  },
-  {
     "title": "Via Altomayo (720p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -306,13 +292,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://h.jcp.live.opencaster.com/play_src/index.m3u8"
-  },
-  {
-    "title": "Nativa (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://187.102.210.46/NATIVATV/index.m3u8"
   },
   {
     "title": "TELE 6 (1080p)",
@@ -497,32 +476,11 @@
     "streamUrl": "http://138.121.15.230:9002/HISTORY-2/index.m3u8"
   },
   {
-    "title": "NZK Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://eu1.servers10.com:8081/8258/index.m3u8"
-  },
-  {
-    "title": "Space (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://45.171.64.30:6060/play/a04n/index.m3u8"
-  },
-  {
     "title": "Cadena TV (720p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://tv.bitstreaming.net:3789/live/cdntvlive.m3u8"
-  },
-  {
-    "title": "Discovery Channel Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://45.171.64.30:6060/play/a032/index.m3u8"
   },
   {
     "title": "SelvaTV (1080p)",
@@ -623,13 +581,6 @@
     "streamUrl": "http://15.204.246.24:8080/MTVHD/index.m3u8"
   },
   {
-    "title": "Radio Onda Digital (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8"
-  },
-  {
     "title": "Star Channel Latin America (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -656,13 +607,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://15.204.246.24:8080/UniversalHD/index.m3u8"
-  },
-  {
-    "title": "Zeleve TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/zeleve/playlist.m3u8"
   },
   {
     "title": "Canal Mas TV (720p)",
@@ -705,13 +649,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://videoserver.tmcreativos.com:19360/rnyurimaguas/rnyurimaguas.m3u8"
-  },
-  {
-    "title": "Universitaria TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8"
   },
   {
     "title": "Wayra TV (720p)",
@@ -763,13 +700,6 @@
     "streamUrl": "http://190.93.224.42/TRIVU-TV/index.m3u8"
   },
   {
-    "title": "TV MAR (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
-  },
-  {
     "title": "TVenLinea (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -784,25 +714,11 @@
     "streamUrl": "https://videoserver.tmcreativos.com:19360/visionnoticias/visionnoticias.m3u8"
   },
   {
-    "title": "Warner Channel (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://cdnbarinas.tvzamora.com/warner/index.m3u8"
-  },
-  {
     "title": "Canal 21 Huancayo (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://play.agenciastreaming.com:8081/tvwanka/tracks-v1/index.fmp4.m3u8"
-  },
-  {
-    "title": "Galactica TV",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://stream.neux.site/memfs/e3f59eec-6b93-45e1-a2ab-c82381c2a9ec.m3u8"
   },
   {
     "title": "Impacto Television (360p) [Not 24/7]",
@@ -819,10 +735,52 @@
     "streamUrl": "https://eu1.servers10.com:8081/8004/index.m3u8"
   },
   {
-    "title": "Sullana TV (1080p)",
+    "title": "ATV+ (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
-    "streamUrl": "https://mundial.cpustream.com:8081/sullanatv/video.m3u8"
+    "streamUrl": "http://45.171.108.253:8888/ATV/index.m3u8"
+  },
+  {
+    "title": "Genios TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://sc3.wasidata.com/Genios2_1902/video.m3u8"
+  },
+  {
+    "title": "La Tremenda TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8"
+  },
+  {
+    "title": "Millenium 109 FM",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/nqvnhujhrx/nqvnhujhrx.m3u8"
+  },
+  {
+    "title": "Top TV (240p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://tvdatta.com:3084/live/toptvaguaytialive.m3u8"
+  },
+  {
+    "title": "TV Cosmos (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8"
+  },
+  {
+    "title": "USA Network Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://138.121.15.230:9002/USA/index.m3u8"
   }
 ]
