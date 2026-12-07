@@ -154,13 +154,6 @@
     "streamUrl": "https://video2.lhdserver.es/siscomtv/live.m3u8"
   },
   {
-    "title": "Telecolor Yurimaguas (720p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "https://live.obslivestream.com/telecolormux/index.m3u8"
-  },
-  {
     "title": "Tevesur (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -208,13 +201,6 @@
     "type": "TV",
     "badge": "VIVO",
     "streamUrl": "https://videoserver.tmcreativos.com:19360/cablerasvia/cablerasvia.m3u8"
-  },
-  {
-    "title": "Viva TV Yurimaguas (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "https://live.obslivestream.com/vivatv/index.m3u8"
   },
   {
     "title": "Tears of Steel (2012) Ciencia Ficción HD",
@@ -271,13 +257,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://api-ott.americatv.com.pe/loggingmediaurlpassthrough/a.m3u8?ads.gdpr=0&ap=1&app_name=Whale+TV%2B&app_store=Browser&brand_name=&cb=&content_categories=IAB19-29%2CIAB12&content_custom_1_param=OTTera&content_custom_2_param=F%2CM&content_custom_3_param=18-20%2C21-24%2C25-29%2C30-34%2C35-39%2C40-44%2C45-49%2C50-54%2C55-59&content_episode=&content_genre=News&content_id=&content_livestream=1&content_producer_name=OTTera_AmericaTV_AmericaTelevision&content_season=&content_series=&content_title=&coppa=0&device_make=&device_model=&did=&dnt=&dur=&gdpr=1&gdpr_consent=&h=&ic=IAB1&id=10&ip=&language=&lmt=&max_dur=30&min_dur=5&mute=0&partner=whaletv&placement=1&rating=12%2B&skip=0&tag_id=139913&tv_language=&tv_model=&tv_vendor=&ua=&url=&us_privacy=1YNN&version=12&w=&wtv_channel_id=0470"
-  },
-  {
-    "title": "Tooncast SouthAmerica (480p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.61.42.218:9000/play/a06i/index.m3u8"
   },
   {
     "title": "USMPTV (720p)",
@@ -546,13 +525,6 @@
     "streamUrl": "http://15.204.246.24:8080/DisneyHD/index.m3u8"
   },
   {
-    "title": "Disney Jr. Latin America South (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://45.185.163.75:8000/play/a016/index.m3u8"
-  },
-  {
     "title": "FX Latin America (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -749,13 +721,6 @@
     "streamUrl": "https://sc3.wasidata.com/Genios2_1902/video.m3u8"
   },
   {
-    "title": "La Tremenda TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8"
-  },
-  {
     "title": "Millenium 109 FM",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -782,5 +747,96 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://138.121.15.230:9002/USA/index.m3u8"
+  },
+  {
+    "title": "ATV Sur (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://190.93.224.42/ATV-SUR/index.m3u8"
+  },
+  {
+    "title": "Canal N (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://38.250.174.39:8199/play/a03o/index.m3u8"
+  },
+  {
+    "title": "Discovery Channel Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://45.171.64.30:6060/play/a032/index.m3u8"
+  },
+  {
+    "title": "Galactica TV",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://stream.neux.site/memfs/e3f59eec-6b93-45e1-a2ab-c82381c2a9ec.m3u8"
+  },
+  {
+    "title": "Kora TV",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://s3.tvdatta.com:3700/live/jjrtvlive.m3u8"
+  },
+  {
+    "title": "Nativa (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://187.102.210.46/NATIVATV/index.m3u8"
+  },
+  {
+    "title": "Radio Onda Digital (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.ondadigitaltv.com/RADIOODTV/index.m3u8"
+  },
+  {
+    "title": "Space (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://45.171.64.30:6060/play/a04n/index.m3u8"
+  },
+  {
+    "title": "Sullana TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://mundial.cpustream.com:8081/sullanatv/video.m3u8"
+  },
+  {
+    "title": "TV MAR (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
+  },
+  {
+    "title": "Ucayalina de Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/utv/playlist.m3u8"
+  },
+  {
+    "title": "Warner Channel (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://cdnbarinas.tvzamora.com/warner/index.m3u8"
+  },
+  {
+    "title": "Zeleve TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/zeleve/playlist.m3u8"
   }
 ]
