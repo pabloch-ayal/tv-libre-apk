@@ -105,20 +105,6 @@
     "streamUrl": "https://www.milenial.news/salida/milenial.m3u8"
   },
   {
-    "title": "Ovacion TV (720p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "http://cdn2.ujjina.com:1935/iptvovacion1/liveovacion1tv/playlist.m3u8"
-  },
-  {
-    "title": "Panamericana TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "http://45.171.108.253:8888/PANAMERICANA/index.m3u8"
-  },
-  {
     "title": "Primavera 15",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -406,13 +392,6 @@
     "streamUrl": "http://190.93.224.42/LA-TELE/index.m3u8"
   },
   {
-    "title": "Lider TV (Peru) (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://chankillo.agenciastreaming.com/lidertv/index.m3u8"
-  },
-  {
     "title": "PBO (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -474,13 +453,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://livestream.perucast.com/hls/stream.m3u8"
-  },
-  {
-    "title": "TLC Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.134.250.110:8000/play/a00n/index.m3u8"
   },
   {
     "title": "Unicentro TV (720p)",
@@ -644,20 +616,6 @@
     "streamUrl": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8"
   },
   {
-    "title": "SanjuaneraTV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live.obslivestream.com/sanjuanera/index.m3u8"
-  },
-  {
-    "title": "Solar Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/solartvSRT/playlist.m3u8"
-  },
-  {
     "title": "TNT Latin America Pacific (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -670,13 +628,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://190.93.224.42/TRIVU-TV/index.m3u8"
-  },
-  {
-    "title": "TVenLinea (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://srt.tvdatta.com/tvenlinea/index.m3u8"
   },
   {
     "title": "VNP",
@@ -693,32 +644,11 @@
     "streamUrl": "https://play.agenciastreaming.com:8081/tvwanka/tracks-v1/index.fmp4.m3u8"
   },
   {
-    "title": "Impacto Television (360p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://cloudvideo.servers10.com:8081/impactotv/index.m3u8"
-  },
-  {
     "title": "La Fabulosa TV (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://eu1.servers10.com:8081/8004/index.m3u8"
-  },
-  {
-    "title": "ATV+ (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://45.171.108.253:8888/ATV/index.m3u8"
-  },
-  {
-    "title": "Genios TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://sc3.wasidata.com/Genios2_1902/video.m3u8"
   },
   {
     "title": "Millenium 109 FM",
@@ -770,13 +700,6 @@
     "streamUrl": "http://45.171.64.30:6060/play/a032/index.m3u8"
   },
   {
-    "title": "Galactica TV",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://stream.neux.site/memfs/e3f59eec-6b93-45e1-a2ab-c82381c2a9ec.m3u8"
-  },
-  {
     "title": "Kora TV",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -819,13 +742,6 @@
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
   },
   {
-    "title": "Ucayalina de Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/utv/playlist.m3u8"
-  },
-  {
     "title": "Warner Channel (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -838,5 +754,68 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/zeleve/playlist.m3u8"
+  },
+  {
+    "title": "Disney Jr. Latin America South (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://45.185.163.75:8000/play/a016/index.m3u8"
+  },
+  {
+    "title": "Food Network Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://168.196.127.137:6001/play/a09v/index.m3u8"
+  },
+  {
+    "title": "Investigation Discovery Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://38.250.174.39:8199/play/a03f/index.m3u8"
+  },
+  {
+    "title": "La Tremenda TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8"
+  },
+  {
+    "title": "National Geographic Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/NatGeoHD/index.m3u8"
+  },
+  {
+    "title": "NZK Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://eu1.servers10.com:8081/8258/index.m3u8"
+  },
+  {
+    "title": "Telecolor Yurimaguas (720p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/telecolormux/index.m3u8"
+  },
+  {
+    "title": "Universitaria TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8"
+  },
+  {
+    "title": "Viva TV Yurimaguas (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/vivatv/index.m3u8"
   }
 ]
