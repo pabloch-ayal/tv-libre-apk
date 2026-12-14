@@ -63,13 +63,6 @@
     "streamUrl": "https://live.obslivestream.com/crtvmux/index.m3u8"
   },
   {
-    "title": "CVN TV",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "VIVO",
-    "streamUrl": "https://7.innovatestream.pe:19360/cvntumbes/cvntumbes.m3u8"
-  },
-  {
     "title": "Foro TV (576p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -236,13 +229,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://190.93.224.42/AMERICA-TV/index.m3u8"
-  },
-  {
-    "title": "Antena SUR (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://cloudpro.servidoresdestream.com:8081/8010/index.m3u8"
   },
   {
     "title": "Intuitiva TV (720p)",
@@ -553,32 +539,11 @@
     "streamUrl": "https://cdnbarinas.tvzamora.com/warner/index.m3u8"
   },
   {
-    "title": "Zeleve TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/zeleve/playlist.m3u8"
-  },
-  {
     "title": "Food Network Latin America (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://168.196.127.137:6001/play/a09v/index.m3u8"
-  },
-  {
-    "title": "Investigation Discovery Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.250.174.39:8199/play/a03f/index.m3u8"
-  },
-  {
-    "title": "National Geographic Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://15.204.246.24:8080/NatGeoHD/index.m3u8"
   },
   {
     "title": "Telecolor Yurimaguas (720p) [Not 24/7]",
@@ -644,13 +609,6 @@
     "streamUrl": "https://5790d294af2dc.streamlock.net/streamtv/streamtv/playlist.m3u8"
   },
   {
-    "title": "TLC Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.134.250.110:8000/play/a00n/index.m3u8"
-  },
-  {
     "title": "Canal IPe (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -684,13 +642,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://138.121.15.230:9002/LIFETIME/index.m3u8"
-  },
-  {
-    "title": "SelvaTV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://videoserver.tmcreativos.com:2020/hls/selvatv/selvatv.m3u8"
   },
   {
     "title": "Solar Television (720p)",
@@ -859,5 +810,54 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://videoserver.tmcreativos.com:19360/cablerasvia/cablerasvia.m3u8"
+  },
+  {
+    "title": "Canal 21 Huancayo (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://play.agenciastreaming.com:8081/tvwanka/tracks-v1/index.fmp4.m3u8"
+  },
+  {
+    "title": "Casma TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://micanal.ovh/livestreams/349.MH2YEGDCHBVR.m3u8"
+  },
+  {
+    "title": "Conecta2TV (720p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/conecta2/index.m3u8"
+  },
+  {
+    "title": "ESPN 5 Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://181.78.12.119:16123/play/ch19/index.m3u8"
+  },
+  {
+    "title": "Lider TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://chankillo.agenciastreaming.com/lidertv/index.m3u8"
+  },
+  {
+    "title": "NZK Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://eu1.servers10.com:8081/8258/index.m3u8"
+  },
+  {
+    "title": "Top TV (240p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://tvdatta.com:3084/live/toptvaguaytialive.m3u8"
   }
 ]
