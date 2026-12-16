@@ -231,13 +231,6 @@
     "streamUrl": "https://video2.lhdserver.es/cableperu/live.m3u8"
   },
   {
-    "title": "Latina (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/LATINA/index.m3u8"
-  },
-  {
     "title": "Tooncast (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -385,13 +378,6 @@
     "streamUrl": "https://cdnbarinas.tvzamora.com/tnthd/index.m3u8"
   },
   {
-    "title": "Trivu (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/TRIVU-TV/index.m3u8"
-  },
-  {
     "title": "VNP",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -453,13 +439,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://cdnbarinas.tvzamora.com/warner/index.m3u8"
-  },
-  {
-    "title": "Food Network Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://168.196.127.137:6001/play/a09v/index.m3u8"
   },
   {
     "title": "Telecolor Yurimaguas (720p) [Not 24/7]",
@@ -558,13 +537,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://190.93.224.42/EXITOSA/index.m3u8"
-  },
-  {
-    "title": "Justicia TV (Peru) (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/JUSTICIA-TV/index.m3u8"
   },
   {
     "title": "TV+ Chincha (720p)",
@@ -775,5 +747,124 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/zeleve/playlist.m3u8"
+  },
+  {
+    "title": "Canal Mas TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/mastvSRT/playlist.m3u8"
+  },
+  {
+    "title": "Cultura 24 (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://www.opencaster.com/resources/hls_stream/cultura24.m3u8"
+  },
+  {
+    "title": "Disney Channel Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/DisneyHD/index.m3u8"
+  },
+  {
+    "title": "FX Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/FXHD/index.m3u8"
+  },
+  {
+    "title": "History Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/HistoryHD/index.m3u8"
+  },
+  {
+    "title": "MTV Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/MTVHD/index.m3u8"
+  },
+  {
+    "title": "National Geographic Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/NatGeoHD/index.m3u8"
+  },
+  {
+    "title": "Nick Jr. Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://streaming.onnethn.com/NICK_JR/playlist.m3u8"
+  },
+  {
+    "title": "Ovacion TV (720p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://cdn2.ujjina.com:1935/iptvovacion1/liveovacion1tv/playlist.m3u8"
+  },
+  {
+    "title": "RadioTV Oriente (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/tvoriente/index.m3u8"
+  },
+  {
+    "title": "Solar Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/solartvSRT/playlist.m3u8"
+  },
+  {
+    "title": "Space (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://45.171.64.30:6060/play/a04n/index.m3u8"
+  },
+  {
+    "title": "Star Channel Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/STARCHANNELHD/index.m3u8"
+  },
+  {
+    "title": "Studio Universal Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/StudioUniversalHD/index.m3u8"
+  },
+  {
+    "title": "TV MAR (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
+  },
+  {
+    "title": "TVenLinea (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://srt.tvdatta.com/tvenlinea/index.m3u8"
+  },
+  {
+    "title": "Universal TV Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://15.204.246.24:8080/UniversalHD/index.m3u8"
   }
 ]
