@@ -182,13 +182,6 @@
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/turbomixSRT/playlist.m3u8"
   },
   {
-    "title": "Canal 8 Catacaos (720p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live.obslivestream.com/canal8/index.m3u8"
-  },
-  {
     "title": "L1 Max (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -322,13 +315,6 @@
     "streamUrl": "https://v4.tustreaming.cl:2020/hls/ondatv/ondatv.m3u8"
   },
   {
-    "title": "PBO (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/PBO/index.m3u8"
-  },
-  {
     "title": "Radio Tropical (480p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -383,13 +369,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://chankillo.agenciastreaming.com/lidertv/index.m3u8"
-  },
-  {
-    "title": "NZK Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://eu1.servers10.com:8081/8258/index.m3u8"
   },
   {
     "title": "Top TV (240p) [Not 24/7]",
@@ -530,13 +509,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg10.tv360.bitel.com.pe/bitel/36tvSRT/playlist.m3u8"
-  },
-  {
-    "title": "America Television (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/AMERICA-TV/index.m3u8"
   },
   {
     "title": "Bicolor+ (720p)",
@@ -686,32 +658,11 @@
     "streamUrl": "http://187.102.210.46/NATIVATV/index.m3u8"
   },
   {
-    "title": "TV MAR (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvmarSRT/playlist.m3u8"
-  },
-  {
-    "title": "ABC Teleshow (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg10.tv360.bitel.com.pe/bitel/abctv/playlist.m3u8"
-  },
-  {
     "title": "Canal 21 Huancayo (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tvwanka/playlist.m3u8"
-  },
-  {
-    "title": "Food Network Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://168.196.127.137:6001/play/a09v/index.m3u8"
   },
   {
     "title": "Kora TV",
@@ -740,13 +691,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://190.93.224.42/GLOBAL/index.m3u8"
-  },
-  {
-    "title": "Willax TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/WILLAX/index.m3u8"
   },
   {
     "title": "Canal N (1080p)",
@@ -791,13 +735,6 @@
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/unicentroSRT/playlist.m3u8"
   },
   {
-    "title": "Galactica TV",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://stream.neux.site/memfs/e3f59eec-6b93-45e1-a2ab-c82381c2a9ec.m3u8"
-  },
-  {
     "title": "Siscom TV",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -817,13 +754,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://200.50.155.180:8010/play/animal/index.m3u8"
-  },
-  {
-    "title": "AXN Latin America Andes (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://181.78.8.199:8000/play/a0cu/index.m3u8"
   },
   {
     "title": "Chikitoonz (1080p)",
@@ -889,13 +819,6 @@
     "streamUrl": "http://45.5.57.58:8000/play/a038/index.m3u8"
   },
   {
-    "title": "TNT Latin America Pacific (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.250.174.39:8199/play/a03b/index.m3u8"
-  },
-  {
     "title": "TV Peru Noticias (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -908,13 +831,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://streamtv.onliv3.online:1936/karibtv/karibtv/playlist.m3u8"
-  },
-  {
-    "title": "Universal TV Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://138.121.15.230:9002/UNIVERSAL-CHANNEL/index.m3u8"
   },
   {
     "title": "USA Network Latin America (1080p)",
@@ -1041,5 +957,40 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/yurivisionSRT/playlist.m3u8"
+  },
+  {
+    "title": "E! Latin America Andes (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://streaming.onnethn.com/E_ENTERTAINMENT/playlist.m3u8"
+  },
+  {
+    "title": "Hola! TV Latin America (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://streaming.onnethn.com/HOLA_TV/playlist.m3u8"
+  },
+  {
+    "title": "Intuitiva TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://video2.lhdserver.es/cableperu/live.m3u8"
+  },
+  {
+    "title": "Latina Clasicos (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://redirector.rudo.video/hls-video/plus226/latina2/latina2.smil/playlist.m3u8"
+  },
+  {
+    "title": "Panamericana TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://181.224.200.5:2277/play/kkio/index.m3u8"
   }
 ]
