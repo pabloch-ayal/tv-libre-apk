@@ -252,13 +252,6 @@
     "streamUrl": "https://live.obslivestream.com/viaaltomayomux/index.m3u8"
   },
   {
-    "title": "Impacto Television (360p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://cloudvideo.servers10.com:8081/impactotv/index.m3u8"
-  },
-  {
     "title": "Onda TV (Peru) (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -299,13 +292,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live.obslivestream.com/conecta2/index.m3u8"
-  },
-  {
-    "title": "Lider TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://chankillo.agenciastreaming.com/lidertv/index.m3u8"
   },
   {
     "title": "Top TV (240p) [Not 24/7]",
@@ -553,13 +539,6 @@
     "streamUrl": "http://38.250.174.39:8199/play/a01a/index.m3u8"
   },
   {
-    "title": "Nativa (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://187.102.210.46/NATIVATV/index.m3u8"
-  },
-  {
     "title": "Canal 21 Huancayo (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -644,13 +623,6 @@
     "streamUrl": "https://7.innovatestream.pe:19360/cvntumbes/cvntumbes.m3u8"
   },
   {
-    "title": "Disney Channel Latin America (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://45.185.163.75:8000/play/a02j/index.m3u8"
-  },
-  {
     "title": "Disney Jr. Latin America South (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -670,13 +642,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://tv.huachotv.com/stream.m3u8"
-  },
-  {
-    "title": "Latina (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/LATINA/index.m3u8"
   },
   {
     "title": "Radio Onda Digital (1080p)",
@@ -791,13 +756,6 @@
     "streamUrl": "http://38.250.174.39:8199/play/a03x/index.m3u8"
   },
   {
-    "title": "AXN Latin America Andes (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.250.174.39:8199/play/a03e/index.m3u8"
-  },
-  {
     "title": "Canal 8 Catacaos (720p) [Not 24/7]",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -810,13 +768,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://38.250.174.39:8199/play/a03h/index.m3u8"
-  },
-  {
-    "title": "Exitosa TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.250.174.39:8199/play/a03p/index.m3u8"
   },
   {
     "title": "L1 Max (1080p)",
@@ -838,13 +789,6 @@
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "http://38.250.174.39:8199/play/a03w/index.m3u8"
-  },
-  {
-    "title": "PBO (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://190.93.224.42/PBO/index.m3u8"
   },
   {
     "title": "RPP TV (1080p)",
@@ -924,13 +868,6 @@
     "streamUrl": "http://186.33.57.100:8000/play/a2m7/index.m3u8"
   },
   {
-    "title": "America Television (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://38.250.174.39:8199/play/a017/index.m3u8"
-  },
-  {
     "title": "Casma TV (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
@@ -938,46 +875,11 @@
     "streamUrl": "https://micanal.ovh/livestreams/349.MH2YEGDCHBVR.m3u8"
   },
   {
-    "title": "Imperial Television (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/imperialSRT/playlist.m3u8"
-  },
-  {
     "title": "Kora TV",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://s3.tvdatta.com:3700/live/jjrtvlive.m3u8"
-  },
-  {
-    "title": "Master TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/mastertvSRT/playlist.m3u8"
-  },
-  {
-    "title": "Media TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/mediatv/playlist.m3u8"
-  },
-  {
-    "title": "Mega TV Jaen (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/megatv/playlist.m3u8"
-  },
-  {
-    "title": "Miel TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/mieltvSRT/playlist.m3u8"
   },
   {
     "title": "Millenium 109 FM",
@@ -994,67 +896,11 @@
     "streamUrl": "https://eu1.servers10.com:8081/8258/index.m3u8"
   },
   {
-    "title": "Ovacion TV (720p) [Not 24/7]",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "http://cdn2.ujjina.com:1935/iptvovacion1/liveovacion1tv/playlist.m3u8"
-  },
-  {
-    "title": "Qollasuyo TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/qollasuyotv/playlist.m3u8"
-  },
-  {
-    "title": "Qosqo Times (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/qosqo/playlist.m3u8"
-  },
-  {
-    "title": "RumbaMix TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/mixtvSRT/playlist.m3u8"
-  },
-  {
-    "title": "Sullana TV (1080p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://mundial.cpustream.com:8081/sullanatv/video.m3u8"
-  },
-  {
-    "title": "Telesystem TV (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/telesystemSRT/playlist.m3u8"
-  },
-  {
     "title": "Tevesur (720p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
     "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/tevesurSRT/playlist.m3u8"
-  },
-  {
-    "title": "TV Cosmos (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://videoserver.tmcreativos.com:19360/tvcosmos/tvcosmos.m3u8"
-  },
-  {
-    "title": "TV Norte Chiclayo (720p)",
-    "category": "Perú • Verificado",
-    "type": "TV",
-    "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/tvnorte/playlist.m3u8"
   },
   {
     "title": "VR Canal 21 Nasca (720p)",
@@ -1064,10 +910,80 @@
     "streamUrl": "https://live-evg10.tv360.bitel.com.pe/bitel/nasca/playlist.m3u8"
   },
   {
-    "title": "Yurivision (720p)",
+    "title": "Cinecanal Pacific (1080p)",
     "category": "Perú • Verificado",
     "type": "TV",
     "badge": "PERÚ",
-    "streamUrl": "https://live-evg5.tv360.bitel.com.pe/bitel/yurivisionSRT/playlist.m3u8"
+    "streamUrl": "http://38.250.174.39:8199/play/a03c/index.m3u8"
+  },
+  {
+    "title": "Galactica TV",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://stream.neux.site/memfs/e3f59eec-6b93-45e1-a2ab-c82381c2a9ec.m3u8"
+  },
+  {
+    "title": "Investigation Discovery Latin America (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://38.250.174.39:8199/play/a03f/index.m3u8"
+  },
+  {
+    "title": "La Fabulosa TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://eu1.servers10.com:8081/8004/index.m3u8"
+  },
+  {
+    "title": "La Tremenda TV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://iptv.latremenda.pe/LaTremendaTv/tracks-v1a1/mono.m3u8"
+  },
+  {
+    "title": "Radio Tropical (480p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/raditropical/raditropical.m3u8"
+  },
+  {
+    "title": "RN Television (720p) [Not 24/7]",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://videoserver.tmcreativos.com:19360/rnyurimaguas/rnyurimaguas.m3u8"
+  },
+  {
+    "title": "SanjuaneraTV (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live.obslivestream.com/sanjuanera/index.m3u8"
+  },
+  {
+    "title": "Solar Television (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/solartvSRT/playlist.m3u8"
+  },
+  {
+    "title": "TV Peru (1080p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "http://38.250.174.39:8199/play/a03n/index.m3u8"
+  },
+  {
+    "title": "Universitaria TV (720p)",
+    "category": "Perú • Verificado",
+    "type": "TV",
+    "badge": "PERÚ",
+    "streamUrl": "https://live-evg11.tv360.bitel.com.pe/bitel/uraniotv/playlist.m3u8"
   }
 ]
